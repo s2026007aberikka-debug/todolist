@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <img class="app-icon" src="image/todo.svg" alt="メモ帳">
+      <h1>ToDo</h1>
+    </header>
+
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input">やること</label>
+      <div class="form-row">
+        <input id="todo-input" type="text" maxlength="100" required>
+      </div>
+
+      <div class="form-options">
+        <div>
+          <label for="todo-date">予定日</label>
+          <input id="todo-date" type="date" required>
+        </div>
+        <div>
+          <label for="todo-priority">重要度</label>
+          <select id="todo-priority">
+            <option value="high">高（赤）</option>
+            <option value="medium" selected>中（黄）</option>
+            <option value="low">低（緑）</option>
+          </select>
+        </div>
+        <div>
+          <label for="todo-repeat">繰り返し</label>
+          <select id="todo-repeat">
+            <option value="none">繰り返しなし</option>
+            <option value="daily">毎日</option>
+            <option value="weekly">毎週</option>
+            <option value="monthly">毎月</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="submit-button" class="add-button">追加</button>
+        <button type="button" id="cancel-edit-button" class="cancel-button" hidden>編集をキャンセル</button>
+      </div>
+    </form>
+
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <h2 id="todo-heading">一覧</h2>
+        <label class="sort-control" for="todo-sort">
+          並び順
+          <select id="todo-sort">
+            <option value="priority">重要度順</option>
+            <option value="date">予定日順</option>
+          </select>
+        </label>
+      </div>
+      <p class="priority-guide">
+        <span class="guide-high">● 高</span>
+        <span class="guide-medium">● 中</span>
+        <span class="guide-low">● 低</span>
+        <span class="guide-overdue">● 期限超過</span>
+      </p>
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+    </section>
+
+    <section class="calendar-section">
+      <button type="button" id="calendar-toggle" class="calendar-toggle"
+        aria-expanded="false" aria-controls="calendar-panel">カレンダーを表示</button>
+
+      <div id="calendar-panel" class="calendar-panel" hidden>
+        <div class="calendar-heading">
+          <button type="button" id="previous-month" aria-label="前の月">‹</button>
+          <h2 id="calendar-month"></h2>
+          <button type="button" id="next-month" aria-label="次の月">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="カレンダー"></div>
+        <div class="selected-date-area">
+          <h3 id="selected-date-heading"></h3>
+          <ul id="calendar-todo-list" class="calendar-todo-list"></ul>
+          <p id="calendar-empty-message">この日の予定はありません。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>データはこのブラウザに保存されます。</footer>
+  </main>
+</body>
+</html>

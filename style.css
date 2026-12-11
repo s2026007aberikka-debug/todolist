@@ -1,0 +1,364 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f7f8fa;
+  color: #222;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e5e9;
+  border-radius: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  width: 32px;
+  height: 32px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.todo-form {
+  margin: 20px 0;
+  padding: 16px;
+  background: #f7f8fa;
+  border-radius: 8px;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.todo-form select,
+.todo-form input {
+  padding: 8px;
+  border: 1px solid #c9ced6;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.form-row input {
+  width: 100%;
+  max-width: 420px;
+}
+
+.form-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.form-options > div {
+  min-width: 160px;
+}
+
+.form-options input,
+.form-options select {
+  display: block;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  padding: 7px 12px;
+  border: 1px solid #aeb5bf;
+  border-radius: 5px;
+  background: white;
+  color: #222;
+}
+
+button:hover {
+  background: #eef1f5;
+}
+
+.add-button,
+.calendar-toggle {
+  border-color: #315f9b;
+  background: #315f9b;
+  color: white;
+}
+
+.add-button:hover,
+.calendar-toggle:hover {
+  background: #244b7d;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cancel-button {
+  background: #fff;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sort-control select {
+  padding: 6px;
+  border: 1px solid #c9ced6;
+  border-radius: 5px;
+}
+
+.priority-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.guide-high { color: #c62828; }
+.guide-medium { color: #a87900; }
+.guide-low { color: #238044; }
+.guide-overdue { color: #111; }
+
+.todo-list,
+.calendar-todo-list {
+  padding-left: 22px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px;
+  border-left: 5px solid #d6dbe2;
+  border-radius: 4px;
+  background: #fafafa;
+  flex-wrap: wrap;
+}
+
+.todo-item.priority-high { border-left-color: #d93025; }
+.todo-item.priority-medium { border-left-color: #e5b400; }
+.todo-item.priority-low { border-left-color: #299653; }
+.todo-item.overdue {
+  border-left-color: #111;
+  background: #eeeeee;
+  color: #111;
+}
+
+.todo-text {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+
+.priority-label,
+.due-label,
+.repeat-label {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.priority-label {
+  border: 0;
+  font-weight: bold;
+}
+
+.priority-label.high { background: #fde2e0; color: #a51e16; }
+.priority-label.medium { background: #fff2c2; color: #765800; }
+.priority-label.low { background: #dff3e5; color: #176b35; }
+.overdue .priority-label {
+  background: #222;
+  color: white;
+}
+
+.due-label {
+  background: #f0f2f5;
+}
+
+.repeat-label {
+  background: #eaf1fa;
+  border-color: #c6d7ec;
+  color: #315f9b;
+}
+
+.completed {
+  opacity: 0.65;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.edit-button,
+.delete-button {
+  font-size: 12px;
+}
+
+.calendar-section {
+  margin-top: 26px;
+  border-top: 1px solid #e2e5e9;
+  padding-top: 18px;
+}
+
+.calendar-panel {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+}
+
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendar-heading h2 {
+  font-size: 17px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday,
+.calendar-day {
+  min-width: 0;
+  text-align: center;
+  padding: 8px 2px;
+  font-size: 13px;
+}
+
+.calendar-weekday {
+  font-weight: bold;
+  color: #555;
+}
+
+.calendar-day {
+  min-height: 48px;
+  border: 1px solid #e1e4e8;
+  background: white;
+}
+
+.calendar-day.other-month {
+  color: #aeb4bd;
+  background: #f7f8fa;
+}
+
+.calendar-day.has-todos {
+  border-color: #7c9fc8;
+  font-weight: bold;
+}
+
+.calendar-day.selected {
+  outline: 2px solid #315f9b;
+  background: #eaf1fa;
+}
+
+.calendar-day.today {
+  box-shadow: inset 0 -3px #315f9b;
+}
+
+.calendar-day .day-count {
+  display: block;
+  font-size: 10px;
+  color: #315f9b;
+}
+
+.selected-date-area {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e5e9;
+}
+
+.selected-date-area h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.calendar-todo-list li {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 32px;
+  font-size: 12px;
+  color: #666;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  body {
+    margin: 10px;
+  }
+
+  .app {
+    padding: 14px;
+  }
+
+  .todo-item {
+    gap: 6px;
+  }
+
+  .todo-text {
+    max-width: 100%;
+  }
+
+  .calendar-day {
+    min-height: 42px;
+    padding: 6px 1px;
+  }
+}
